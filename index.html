@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111111"><meta name="description" content="KING Store men's fashion shopping app">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
+<title>KING Store</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><img class="brandlogo" src="king-logo.png" alt="KING Fashion Brand logo"><div><b>KING STORE</b><small>WEAR THE ROYAL STYLE</small></div></div>
+  <button class="iconbtn" id="cartJump" aria-label="কার্ট">🛍 <span id="cartCount">0</span></button>
+</header>
+<section class="hero">
+  <p class="gold">KING FASHION BRAND · OFFICIAL STORE</p><h1>WEAR THE<br>ROYAL STYLE.</h1>
+  <p>Official shopping experience of KING Fashion Brand</p><button class="goldbtn" onclick="document.querySelector('#products').scrollIntoView({behavior:'smooth'})">COLLECTION দেখুন</button>
+</section>
+<main>
+  <div id="appStatus" class="status" hidden></div>
+  <section class="sectionhead"><div><p class="gold">KING COLLECTION</p><h2>আমাদের পণ্য</h2></div><button class="plain" id="adminOpen">Admin</button></section>
+  <div class="filters"><button class="filter active" data-cat="সব">সব</button><button class="filter" data-cat="T-Shirt">T-Shirt</button><button class="filter" data-cat="Shirt">Shirt</button><button class="filter" data-cat="Hoodie">Hoodie</button><button class="filter" data-cat="Pants">Pants</button></div>
+  <div id="products" class="productgrid"></div>
+  <section class="checkout" id="checkout">
+    <div class="sectionhead"><div><p class="gold">YOUR ORDER</p><h2>Checkout</h2></div></div>
+    <div id="cartItems" class="cartitems"><p class="muted">আপনার কার্ট খালি।</p></div>
+    <div class="total"><span>মোট</span><b id="total">৳০</b></div>
+    <form id="orderForm">
+      <label>আপনার নাম<input required name="name" placeholder="নাম লিখুন"></label>
+      <label>মোবাইল নম্বর<input required name="phone" inputmode="tel" placeholder="01XXXXXXXXX"></label>
+      <label>সম্পূর্ণ ঠিকানা<textarea required name="address" rows="2" placeholder="বাসা, এলাকা, জেলা"></textarea></label>
+      <label>অতিরিক্ত নির্দেশনা (ঐচ্ছিক)<textarea name="note" rows="2" placeholder="যেমন: কল করে আসবেন"></textarea></label>
+      <button class="goldbtn full" type="submit">WhatsApp-এ অর্ডার পাঠান</button>
+      <p class="tiny muted">অর্ডার পাঠাতে WhatsApp খুলবে। সেখানে Send চাপতে হবে।</p>
+    </form>
+  </section>
+</main>
+<footer><b>KING FASHION BRAND</b><p>Official Brand Store · Bangladesh</p><small>Order WhatsApp: 01724092869</small></footer>
+
+<div class="modal hidden" id="adminModal">
+ <div class="panel">
+  <div class="panelhead"><h2> KING Admin</h2><button class="plain" id="adminClose">✕</button></div>
+  <div id="adminLogin"><p class="muted">Firebase Admin Login</p><label>Admin Email<input id="adminEmail" type="email" autocomplete="username" placeholder="admin@example.com" required></label><label>Password<input id="adminPassword" type="password" autocomplete="current-password" placeholder="Firebase Auth password" required></label><button class="goldbtn full" id="loginBtn">Login</button><p class="tiny muted">Firebase Authentication-এর Email/Password ব্যবহার করুন।</p></div>
+  <div id="adminArea" class="hidden">
+    <div class="tabs"><button class="tab active" data-tab="manage">পণ্য</button><button class="tab" data-tab="orders">অর্ডার</button></div>
+    <div id="manageTab">
+      <h3>নতুন পণ্য / পণ্য পরিবর্তন</h3>
+      <form id="productForm">
+       <input type="hidden" name="id">
+       <label>পণ্যের নাম<input required name="name" placeholder="KING Classic Tee"></label>
+       <div class="twocol"><label>দাম (৳)<input required name="price" type="number" min="1"></label><label>ক্যাটাগরি<select name="category"><option>T-Shirt</option><option>Shirt</option><option>Hoodie</option><option>Pants</option></select></label></div>
+       <label>ছবির URL (ঐচ্ছিক)<input name="image" placeholder="https://..."></label>
+       <label>বর্ণনা<input name="description" placeholder="রং, কাপড়, ফিট ইত্যাদি"></label>
+       <button class="goldbtn full">পণ্য Save করুন</button>
+       <button type="button" class="plain full" id="resetProduct">ফর্ম পরিষ্কার</button>
+      </form>
+      <div id="adminProducts"></div>
+    </div>
+    <div id="ordersTab" class="hidden"><h3>অর্ডারসমূহ</h3><div id="adminOrders"></div></div>
+    <button class="plain full" id="logoutBtn">Logout</button>
+  </div>
+ </div>
+</div>
+<script type="module" src="app.js"></script>
+</body></html>
